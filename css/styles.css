@@ -1,0 +1,1551 @@
+/* =====================================================================
+   CINEMATIC PARALLAX GRIHA PRAVESH INVITATION — Unified Stylesheet
+   Clean architectural grounding, Tap-to-Open lock, crisp 3D depth.
+   ===================================================================== */
+
+:root {
+  --ivory: #faf3e6;
+  --parchment: #f2e5cf;
+  --sand: #e5d1b1;
+  --teak-deep: #1d1009;
+  --teak: #2b180e;
+  --teak-mid: #4c2d19;
+  --brass-bright: #f1d48b;
+  --brass: #c4923a;
+  --brass-deep: #855c18;
+  --kumkum: #9e3223;
+  --marigold: #e08916;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Architectural proportions of the entrance doorway (exact 758x1021 ratio) */
+  --floor-h: 18vh;
+  --door-h: clamp(320px, 59vh, 550px);
+  --door-w: calc(var(--door-h) * 0.7424);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --floor-h: 17vh;
+    --door-h: clamp(290px, 52vh, 440px);
+    --door-w: calc(var(--door-h) * 0.7424);
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --floor-h: 17vh;
+    --door-h: min(52vh, 410px);
+    --door-w: calc(var(--door-h) * 0.7424);
+  }
+}
+
+@media (max-height: 680px) and (min-width: 769px) {
+  :root {
+    --floor-h: 15vh;
+    --door-h: 56vh;
+    --door-w: calc(var(--door-h) * 0.7424);
+  }
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ivory);
+  color: var(--teak);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Lock vertical scroll strictly until visitor taps the entrance door */
+html.scroll-locked,
+body.scroll-locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: rgba(196, 146, 58, 0.25);
+  color: var(--teak-deep);
+}
+
+/* ---------- Handmade Parchment Grain ---------- */
+.paper-grain {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(circle at 20% 22%, rgba(255, 250, 238, 0.78) 0%, transparent 56%),
+    radial-gradient(circle at 82% 76%, rgba(226, 198, 152, 0.3) 0%, transparent 58%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 220px 220px;
+}
+
+.parchment-noise-fixed {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ---------- Delicate Top Brass Progress Hairline ---------- */
+.scroll-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--brass-deep), var(--brass-bright), var(--kumkum));
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.scroll-thread.is-visible {
+  opacity: 0.9;
+}
+
+/* =====================================================================
+   SCENES 1 & 2: UNIFIED ARCHITECTURAL ENTRANCE (TAP TO OPEN -> SCROLL)
+   Every wall, beam, bell, door, pot, lamp & kolam shares exact geometry.
+   ===================================================================== */
+.hero-pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #f5ebd7;
+  user-select: none;
+}
+
+/* Layer 1: Sunlit Chettinad courtyard revealed through the doorway */
+.hero-interior-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #24150c;
+}
+
+.hero-interior-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform-origin: 50% 54%;
+  filter: brightness(0.72) saturate(0.98);
+  will-change: transform, filter;
+}
+
+.hero-interior-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 66% at 50% 54%,
+    rgba(255, 226, 158, 0.36) 0%,
+    rgba(224, 154, 52, 0.14) 40%,
+    rgba(28, 15, 8, 0.42) 100%
+  );
+  pointer-events: none;
+  opacity: 0.5;
+  will-change: opacity;
+}
+
+/* Layer 2: Unified Facade Rig — zooms as ONE physical wall on scroll-through */
+.entrance-facade-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: 50% calc(100% - var(--floor-h) - (var(--door-h) * 0.44));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Seamless Cream Stucco Wall Panels enclosing the doorway opening ONLY */
+.facade-wall-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: calc(var(--floor-h) + var(--door-h) * 0.892);
+  background:
+    radial-gradient(ellipse 68% 90% at 50% 25%, #fffbf2 0%, #f5e9d3 65%, #e8d5b6 100%);
+  z-index: 1;
+}
+
+/* Horizontal carved wooden ceiling beam / cornice connecting above doorframe */
+.facade-cornice-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--floor-h) + var(--door-h) * 0.985);
+  height: clamp(8px, 1.3vh, 14px);
+  background: linear-gradient(180deg, #5c3720 0%, #3a2011 58%, #26140a 100%);
+  box-shadow: 0 5px 14px rgba(34, 18, 8, 0.25);
+  z-index: 3;
+}
+
+.facade-wall-left {
+  position: absolute;
+  left: 0;
+  width: calc(50% - var(--door-w) * 0.365);
+  top: calc(100% - var(--floor-h) - var(--door-h) * 0.9);
+  bottom: var(--floor-h);
+  background:
+    linear-gradient(90deg, #e3cea9 0%, #efe0c5 38%, #f8eedb 100%);
+  z-index: 1;
+}
+
+.facade-wall-right {
+  position: absolute;
+  right: 0;
+  width: calc(50% - var(--door-w) * 0.365);
+  top: calc(100% - var(--floor-h) - var(--door-h) * 0.9);
+  bottom: var(--floor-h);
+  background:
+    linear-gradient(270deg, #e3cea9 0%, #efe0c5 38%, #f8eedb 100%);
+  z-index: 1;
+}
+
+/* Delicate vertical Chettinad wall moulding trims (soft, subtle, cohesive) */
+.facade-wall-left::after,
+.facade-wall-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(162, 120, 56, 0.28), rgba(162, 120, 56, 0.14));
+}
+.facade-wall-left::after { right: clamp(24px, 5.5vw, 78px); }
+.facade-wall-right::after { left: clamp(24px, 5.5vw, 78px); }
+
+/* Lower wall wainscoting band just above the veranda floor */
+.facade-dado {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, rgba(196, 165, 118, 0.22) 0%, rgba(166, 130, 82, 0.32) 100%);
+  border-top: 1px solid rgba(132, 92, 42, 0.24);
+}
+
+/* Continuous Full-Width Grounded Sandstone Veranda Floor */
+.facade-veranda-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--floor-h);
+  background:
+    linear-gradient(180deg, #d7bc92 0%, #c8a678 24%, #b58f60 66%, #9f794b 100%);
+  border-top: 2px solid rgba(98, 62, 28, 0.38);
+  box-shadow: inset 0 10px 24px rgba(56, 32, 12, 0.22);
+  z-index: 2;
+}
+
+/* Grounded stone tile seam texture subtly receding */
+.facade-veranda-floor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 118px,
+      rgba(92, 58, 24, 0.1) 119px,
+      transparent 120px
+    ),
+    linear-gradient(180deg, rgba(255, 244, 218, 0.16) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Carved dark-stone granite threshold step right beneath the teak doorway */
+.facade-threshold-step {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  transform: translateX(-50%);
+  width: calc(var(--door-w) * 1.12);
+  height: clamp(14px, 2.2vh, 22px);
+  background: linear-gradient(180deg, #6e4e34 0%, #4b311c 72%, #352010 100%);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 7px 18px rgba(32, 16, 6, 0.38);
+  z-index: 3;
+}
+
+/* Traditional Kolam cleanly centered strictly below the granite step (zero overlap or crop) */
+.facade-kolam-wrap {
+  position: absolute;
+  left: 50%;
+  top: clamp(18px, 2.8vh, 28px);
+  bottom: clamp(8px, 1.4vh, 16px);
+  transform: translateX(-50%);
+  width: clamp(220px, 32vw, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.facade-kolam-pad {
+  position: absolute;
+  width: 96%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(116, 54, 28, 0.42) 0%,
+    rgba(116, 54, 28, 0.16) 54%,
+    transparent 76%
+  );
+}
+
+.facade-kolam-img {
+  width: 86%;
+  max-height: 220%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: perspective(580px) rotateX(68deg);
+  object-fit: contain;
+  filter: brightness(1.06) drop-shadow(0 1px 2px rgba(62, 32, 10, 0.38));
+  opacity: 0.94;
+}
+
+/* ---------- Exact Doorframe Container (Grounded Flush on Veranda Step) ---------- */
+.door-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: var(--floor-h);
+  width: var(--door-w);
+  height: var(--door-h);
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+/* Inner 3D Door Opening — sits BEHIND the carved teak frame jamb so outer dark edges never show */
+.door-opening {
+  position: absolute;
+  left: 13.3%;
+  right: 13.4%;
+  top: 10.6%;
+  bottom: 0;
+  perspective: 1450px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Warm golden light spilling forward through the opening crack */
+.door-seam-light {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 48%;
+  transform: translateX(-50%) scaleX(0.04);
+  background: radial-gradient(
+    ellipse 50% 82% at 50% 52%,
+    rgba(255, 244, 204, 0.98) 0%,
+    rgba(246, 196, 98, 0.62) 40%,
+    rgba(232, 148, 36, 0) 78%
+  );
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(5px);
+  z-index: 1;
+}
+
+.door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform;
+  z-index: 3;
+}
+
+.door-panel-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door-panel-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.door-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.door-panel-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.door-panel-left .door-panel-shade {
+  background: linear-gradient(90deg, rgba(16, 8, 2, 0.72) 0%, rgba(28, 15, 7, 0.3) 65%, rgba(255, 214, 130, 0.14) 100%);
+}
+.door-panel-right .door-panel-shade {
+  background: linear-gradient(270deg, rgba(16, 8, 2, 0.72) 0%, rgba(28, 15, 7, 0.3) 65%, rgba(255, 214, 130, 0.14) 100%);
+}
+
+/* Carved teak doorframe overlay — always crisp, proud, and covering door hinges cleanly */
+.door-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 28px rgba(38, 20, 6, 0.32));
+}
+
+/* Marigold, mango-leaf & jasmine toran draped symmetrically flush across the carved lintel */
+.door-garland {
+  position: absolute;
+  left: 50%;
+  top: 1.2%;
+  width: 104%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(42, 20, 6, 0.34));
+  animation: garland-breathe 6.2s ease-in-out infinite;
+}
+
+@keyframes garland-breathe {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(0.4deg); }
+}
+
+/* Hanging Bell + Teak Bracket Assemblies — mathematically centered beneath brackets */
+.door-bell-assembly {
+  position: absolute;
+  top: 0;
+  width: 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+.door-bell-assembly.left {
+  right: 99%;
+}
+.door-bell-assembly.right {
+  left: 99%;
+}
+
+.bell-bracket {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(180deg, #523018 0%, #281509 100%);
+  box-shadow: 0 3px 8px rgba(34, 18, 8, 0.28);
+}
+.door-bell-assembly.left .bell-bracket {
+  border-radius: 3px 0 0 3px;
+}
+.door-bell-assembly.right .bell-bracket {
+  border-radius: 0 3px 3px 0;
+}
+
+.door-bell {
+  width: clamp(32px, 4.6vw, 54px);
+  height: auto;
+  margin-top: -2px;
+  transform-origin: top center;
+  filter: drop-shadow(0 10px 14px rgba(40, 22, 6, 0.3));
+}
+.door-bell.left {
+  animation: bell-swing-left 5.1s ease-in-out infinite;
+}
+.door-bell.right {
+  animation: bell-swing-right 5.6s ease-in-out infinite;
+}
+
+@keyframes bell-swing-left {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.1deg); }
+}
+@keyframes bell-swing-right {
+  0%, 100% { transform: rotate(2.2deg); }
+  50% { transform: rotate(-2.4deg); }
+}
+
+/* ---------- Grounded Flanking Potted Banana Plants & Brass Lamps ---------- */
+.entrance-prop-banana {
+  position: absolute;
+  bottom: calc(var(--floor-h) * 0.42);
+  width: clamp(92px, 16vw, 225px);
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+.entrance-prop-banana.left {
+  right: calc(50% + var(--door-w) * 0.64);
+}
+.entrance-prop-banana.right {
+  left: calc(50% + var(--door-w) * 0.64);
+}
+.entrance-prop-banana img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(38, 22, 6, 0.24));
+}
+.entrance-prop-banana.right img {
+  transform: scaleX(-1);
+}
+
+/* Soft grounded contact shadow right beneath each terracotta pot */
+.prop-contact-shadow {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -4px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(44, 24, 8, 0.38) 0%, transparent 74%);
+  z-index: -1;
+}
+
+.entrance-prop-lamp {
+  position: absolute;
+  bottom: calc(var(--floor-h) * 0.72);
+  width: clamp(38px, 4.4vw, 66px);
+  z-index: 6;
+  pointer-events: none;
+}
+.entrance-prop-lamp.left {
+  right: calc(50% + var(--door-w) * 0.49);
+}
+.entrance-prop-lamp.right {
+  left: calc(50% + var(--door-w) * 0.49);
+}
+
+.banana-sway-a {
+  animation: leaf-sway-a 7.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.banana-sway-b {
+  animation: leaf-sway-b 8.0s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes leaf-sway-a {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+@keyframes leaf-sway-b {
+  0%, 100% { transform: rotate(1.1deg); }
+  50% { transform: rotate(-0.8deg); }
+}
+
+/* ---------- Tap-to-Open Antique Brass Medallion Seal (generous diameter so text ALWAYS fits inside!) ---------- */
+.tap-seal-wrap {
+  position: absolute;
+  left: 50%;
+  top: 55.5%;
+  transform: translate(-50%, -50%);
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tap-seal-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(154px, 24vw, 174px);
+  height: clamp(154px, 24vw, 174px);
+  padding: 20px 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #fffaf0 0%, #f3e2c4 62%, #d9b578 100%);
+  border: 2.5px solid #7a5114;
+  box-shadow:
+    0 16px 40px rgba(20, 10, 3, 0.62),
+    inset 0 0 0 6px rgba(255, 251, 240, 0.78),
+    inset 0 0 0 7.5px rgba(142, 36, 22, 0.48);
+  color: #231208;
+  cursor: pointer;
+  pointer-events: auto;
+  text-align: center;
+  transition: transform 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk);
+  outline: none;
+}
+
+.tap-seal-tamil {
+  font-family: 'Noto Serif Tamil', 'Latha', 'Nirmala UI', serif;
+  font-size: clamp(12.5px, 1.9vw, 14px);
+  font-weight: 700;
+  color: #842115;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tap-seal-divider {
+  width: 58%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(122, 81, 20, 0.62), transparent);
+  margin: 6px 0;
+}
+
+.tap-seal-en {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(9.5px, 1.3vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #231208;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.tap-seal-btn:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 18px 42px rgba(24, 12, 4, 0.64),
+    0 0 28px rgba(241, 212, 139, 0.55),
+    inset 0 0 0 5px rgba(255, 252, 242, 0.85),
+    inset 0 0 0 6px rgba(158, 50, 35, 0.55);
+}
+
+.tap-seal-btn:active {
+  transform: scale(0.97);
+}
+
+.tap-seal-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(241, 212, 139, 0.78);
+  pointer-events: none;
+  animation: seal-ripple 2.4s ease-out infinite;
+}
+.tap-seal-ring-delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes seal-ripple {
+  0% { transform: scale(0.94); opacity: 0.85; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* ---------- Hero Title Band (Cleanly Seated Above Cornice & ABOVE Petals!) ---------- */
+.hero-header-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% - var(--floor-h) - var(--door-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: max(12px, env(safe-area-inset-top)) 20px 10px;
+  z-index: 26;
+  pointer-events: none;
+}
+
+.hero-title-group {
+  text-shadow: 0 1px 0 rgba(255, 252, 244, 0.85);
+}
+
+/* Bottom Scroll Prompt — hidden until doors swing open! */
+.hero-scroll-prompt {
+  position: absolute;
+  bottom: clamp(14px, 2.6vh, 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 28;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 212, 139, 0.52);
+  background: rgba(28, 15, 7, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(14, 7, 2, 0.45);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.scroll-line {
+  width: 1.5px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(241, 212, 139, 0.95), rgba(241, 212, 139, 0));
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -1.5px;
+  width: 4.5px;
+  height: 10px;
+  border-radius: 4px;
+  background: #fff4d6;
+  animation: scroll-bead 2s ease-in-out infinite;
+}
+@keyframes scroll-bead {
+  0% { transform: translateY(0); opacity: 0; }
+  28% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(42px); opacity: 0; }
+}
+
+/* Mid-walk welcome whisper inside the sunlit corridor — backed by soft dark vignette for crisp contrast */
+.hero-threshold-whisper {
+  position: absolute;
+  inset: 0;
+  z-index: 27;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.whisper-backdrop {
+  padding: 26px 46px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 12, 5, 0.76) 0%,
+    rgba(24, 12, 5, 0.42) 52%,
+    rgba(24, 12, 5, 0) 78%
+  );
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+}
+
+/* Soft warm golden glow at end of courtyard — never whites out to a blank screen */
+.hero-exit-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(250, 243, 230, 0) 40%, rgba(250, 243, 230, 0.78) 100%);
+}
+
+/* Crisp proportion & clearance on phones */
+@media (max-width: 768px) {
+  .entrance-prop-banana {
+    width: clamp(82px, 24vw, 128px);
+    bottom: calc(var(--floor-h) * 0.48);
+  }
+  .entrance-prop-banana.left { right: calc(50% + var(--door-w) * 0.48); }
+  .entrance-prop-banana.right { left: calc(50% + var(--door-w) * 0.48); }
+
+  .entrance-prop-lamp {
+    display: none;
+  }
+
+  .door-bell-assembly {
+    width: 22%;
+  }
+  .door-bell {
+    width: 28px;
+  }
+
+  .facade-kolam-wrap {
+    width: 210px;
+    top: 16px;
+    bottom: 8px;
+  }
+}
+
+/* =====================================================================
+   BRASS LAMP (KUTHUVILAKKU) WITH PIXEL-MATCHED FLICKERING FLAME GLOWS
+   ===================================================================== */
+.brass-lamp-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  user-select: none;
+}
+
+.brass-lamp-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(42, 22, 6, 0.28));
+}
+
+.lamp-halo {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 135%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 212, 118, 0.44) 0%,
+    rgba(232, 146, 36, 0.16) 36%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: lamp-halo-pulse 3.6s ease-in-out infinite;
+}
+
+.lamp-flame-dot {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 214, 0.88) 0%,
+    rgba(255, 190, 74, 0.5) 38%,
+    rgba(235, 128, 22, 0) 74%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: flame-flicker 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes lamp-halo-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes flame-flicker {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.72; }
+  35% { transform: translate(-49%, -52%) scale(1.06); opacity: 0.98; }
+  70% { transform: translate(-51%, -49%) scale(0.98); opacity: 0.84; }
+  100% { transform: translate(-50%, -51%) scale(1.1); opacity: 0.95; }
+}
+
+/* =====================================================================
+   FLOATING FLOWER PETALS (Sits BEHIND crisp text layers so letters stay clear!)
+   ===================================================================== */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.66;
+}
+
+.petal-node {
+  position: absolute;
+  top: -12vh;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+.petal-node img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: petal-drift var(--dur, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.petal-far img { filter: blur(1.2px); opacity: 0.54; }
+.petal-mid img { opacity: 0.78; }
+.petal-near img { filter: drop-shadow(0 6px 10px rgba(42, 20, 4, 0.16)); opacity: 0.88; }
+
+@keyframes petal-drift {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg); }
+  25% { transform: translate3d(var(--sway, 32px), 24vh, 0) rotate(88deg) rotateX(35deg); }
+  50% { transform: translate3d(calc(var(--sway, 32px) * -0.7), 56vh, 0) rotate(172deg) rotateX(-25deg); }
+  75% { transform: translate3d(calc(var(--sway, 32px) * 0.85), 88vh, 0) rotate(264deg) rotateX(40deg); }
+  100% { transform: translate3d(calc(var(--sway, 32px) * -0.3), 120vh, 0) rotate(358deg) rotateX(0deg); }
+}
+
+/* =====================================================================
+   SCENE 3: INVITATION REVEAL
+   ===================================================================== */
+.invitation-arch-frame {
+  position: relative;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 146, 58, 0.45);
+  box-shadow:
+    0 24px 60px rgba(43, 24, 14, 0.18),
+    inset 0 0 0 6px rgba(250, 243, 230, 0.82);
+}
+
+.kolam-watermark {
+  filter: sepia(0.85) hue-rotate(-14deg) saturate(1.8) brightness(0.68);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =====================================================================
+   SCENE 4: ANTIQUE HANGING CALENDAR WITH 3D PAGE FLIPS
+   ===================================================================== */
+.calendar-pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-bg-ambient {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(8px) brightness(0.3) sepia(0.28) saturate(0.92);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.calendar-frame-wrap {
+  position: relative;
+  height: min(67svh, 640px);
+  max-width: 84vw;
+  aspect-ratio: 642 / 960;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 36px 56px rgba(16, 8, 2, 0.56));
+}
+
+.calendar-frame-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  z-index: 2;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Exact parchment region below antique brass bar measured from antique-calendar.png */
+.calendar-pages-viewport {
+  position: absolute;
+  left: 18.08%;
+  width: 63.84%;
+  top: 32.65%;
+  height: 54.3%;
+  perspective: 1450px;
+  perspective-origin: 50% 0%;
+  z-index: 5;
+}
+
+/* Realistic cast shadow right beneath the antique brass clamp bar */
+.calendar-pages-viewport::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: linear-gradient(180deg, rgba(44, 24, 8, 0.34), rgba(44, 24, 8, 0));
+  z-index: 20;
+  pointer-events: none;
+}
+
+.cal-page {
+  position: absolute;
+  inset: 0;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #fcf6e8 0%, #f1e4c9 68%, #e5d2af 100%);
+  border-bottom: 1px solid rgba(118, 82, 40, 0.28);
+  box-shadow:
+    inset 0 14px 20px rgba(62, 36, 12, 0.18),
+    inset 0 0 28px rgba(168, 128, 72, 0.12),
+    0 6px 14px rgba(32, 16, 6, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(14px, 2.2vh, 24px) clamp(14px, 2.2vw, 24px);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cal-page::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(148, 102, 40, 0.28);
+  pointer-events: none;
+}
+
+.cal-page-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(44, 24, 8, 0.04) 0%, rgba(44, 24, 8, 0.45) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cal-scrim-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 11, 4, 0.84) 0%,
+    rgba(22, 11, 4, 0.48) 50%,
+    rgba(22, 11, 4, 0.86) 100%
+  );
+}
+
+.cal-page-final {
+  background:
+    radial-gradient(ellipse at 50% 42%, #fffcf2 0%, #f9e8be 55%, #e8c780 100%);
+  box-shadow:
+    inset 0 14px 24px rgba(102, 62, 14, 0.2),
+    inset 0 0 36px rgba(212, 152, 42, 0.28),
+    0 6px 14px rgba(32, 16, 6, 0.22);
+  padding: 16px 14px !important;
+  justify-content: center;
+}
+
+/* Ornate double kumkum & gold border strictly on the FINAL auspicious date sheet */
+.cal-page-final::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 2px solid rgba(142, 36, 23, 0.65);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 236, 0.85), inset 0 0 0 3px rgba(182, 128, 32, 0.58);
+  pointer-events: none;
+}
+
+/* Muted sepia styling on intermediate teaser pages so final date POPs dramatically */
+.cal-flip-sheet {
+  background: radial-gradient(ellipse at 50% 35%, #f2e9d6 0%, #e4d6bb 70%, #d6c3a0 100%);
+}
+
+.cal-auspicious-badge {
+  display: inline-block;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8e2417 0%, #b33522 100%);
+  border: 1px solid rgba(247, 220, 148, 0.85);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(7px, 0.9vw, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff8e8;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(110, 24, 14, 0.28);
+}
+
+.cal-date-halo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 16px;
+  margin: 2px 0 3px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 212, 102, 0.52) 0%, rgba(235, 168, 48, 0.18) 58%, transparent 78%);
+  border: 1px solid rgba(168, 114, 24, 0.4);
+}
+
+.cal-date-number {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  line-height: 0.95;
+  color: #841e12;
+  font-size: clamp(2.35rem, 6.2vh, 3.85rem);
+  text-shadow: 0 1px 0 rgba(255, 250, 234, 0.95), 0 0 16px rgba(232, 162, 42, 0.35);
+}
+
+.cal-muhurtham-highlight {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(142, 36, 23, 0.14), rgba(212, 152, 42, 0.3), rgba(142, 36, 23, 0.14));
+  border: 1px solid rgba(142, 36, 23, 0.4);
+  white-space: nowrap;
+}
+
+/* ---------- Splashy Celebratory Sunburst, Petals & Sparkles Behind Calendar ---------- */
+.cal-sunburst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(115vw, 760px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(0.55);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 42%, transparent 72%);
+  mask-image: radial-gradient(circle, black 0%, black 42%, transparent 72%);
+}
+
+.cal-sunburst::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255, 224, 134, 0.5) 0%, rgba(232, 158, 42, 0.22) 34%, transparent 66%),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 214, 112, 0.18) 0deg 8deg,
+      transparent 8deg 24deg
+    );
+  animation: cal-rays-spin 34s linear infinite;
+}
+
+@keyframes cal-rays-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cal-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.cal-burst-petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--bp-size, 26px);
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  filter: drop-shadow(0 6px 12px rgba(28, 12, 2, 0.35));
+  will-change: transform, opacity;
+}
+
+.cal-burst-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sp-size, 8px);
+  height: var(--sp-size, 8px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0%, #f7d574 52%, transparent 78%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  box-shadow: 0 0 12px rgba(255, 216, 110, 0.9);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .calendar-frame-wrap {
+    height: auto;
+    max-height: 66svh;
+    width: min(82vw, 355px);
+  }
+}
+
+/* =====================================================================
+   SCENE 5: COUNTDOWN — THE NEW HOME
+   ===================================================================== */
+.house-window-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 132, 0.65) 0%,
+    rgba(235, 162, 54, 0.28) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: window-glow-breathe 4.6s ease-in-out infinite;
+}
+
+@keyframes window-glow-breathe {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 0.88; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* Explicit RGBA Scrims & Frosted Velvet Surfaces for Countdown (ZERO invalid Tailwind /NN stops!) */
+.cd-scrim-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 10, 4, 0.88) 0%,
+    rgba(20, 10, 4, 0.56) 24%,
+    rgba(20, 10, 4, 0.08) 52%,
+    rgba(20, 10, 4, 0.56) 76%,
+    rgba(20, 10, 4, 0.92) 100%
+  );
+}
+
+.cd-header-pill {
+  display: inline-block;
+  padding: 14px 34px 16px;
+  border-radius: 16px;
+  background: rgba(24, 12, 5, 0.72);
+  border: 1px solid rgba(241, 212, 139, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 14px 36px rgba(10, 4, 1, 0.45);
+}
+
+.cd-timer-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(28, 14, 6, 0.88) 0%, rgba(18, 9, 4, 0.92) 100%);
+  border: 1px solid rgba(241, 212, 139, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 22px 52px rgba(8, 3, 1, 0.62),
+    inset 0 1px 0 rgba(255, 232, 174, 0.25);
+}
+
+.cd-timer-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.cd-timer-cell + .cd-timer-cell {
+  border-left: 1px solid rgba(241, 212, 139, 0.32);
+}
+
+.cd-date-pill {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: rgba(20, 10, 4, 0.78);
+  border: 1px solid rgba(241, 212, 139, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 22px rgba(10, 4, 1, 0.45);
+}
+
+.countdown-digit {
+  font-family: 'Cinzel', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: #fffaf0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* Unique candlelit royal teak-and-gold sanctuary backdrop for Final Welcome (NO repeated house photo!) */
+.welcome-sanctuary-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 48%, rgba(164, 108, 34, 0.22) 0%, rgba(68, 38, 14, 0.34) 42%, rgba(20, 10, 4, 0.96) 82%),
+    linear-gradient(180deg, #1b0d05 0%, #2a160b 52%, #130903 100%);
+}
+
+.welcome-kolam-glow {
+  filter: sepia(0.9) hue-rotate(-14deg) saturate(2.2) brightness(1.08);
+  opacity: 0.14;
+}
+
+.lamp-floor-shadow {
+  width: 82%;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, transparent 74%);
+}
+
+/* =====================================================================
+   SCENE 6: LOCATION — ILLUSTRATED MAP & ANIMATED PIN
+   ===================================================================== */
+.map-frame-antique {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 98, 29, 0.38);
+  box-shadow:
+    0 24px 54px rgba(43, 24, 14, 0.16),
+    inset 0 0 0 1px rgba(255, 248, 230, 0.5);
+  background: #f5ebd7;
+}
+
+.map-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pin-ripple 2.4s ease-out infinite;
+}
+.map-pin-pulse-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pin-ripple 2.4s ease-out 1.2s infinite;
+}
+
+@keyframes map-pin-ripple {
+  0% { transform: scale(0.65); opacity: 0.78; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.map-pin-bob {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pin-bob 2.6s ease-in-out infinite;
+}
+@keyframes pin-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* =====================================================================
+   HEIRLOOM BUTTON (Google Maps Directions)
+   ===================================================================== */
+.btn-heirloom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 2px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-silk), background-color 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk);
+}
+
+.btn-heirloom-primary {
+  background: linear-gradient(135deg, #3b2112 0%, #58331c 100%);
+  color: #faf3e6;
+  border: 1px solid rgba(196, 146, 58, 0.55);
+  box-shadow: 0 12px 28px rgba(43, 24, 14, 0.22);
+}
+.btn-heirloom-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4b2a17 0%, #6d3f22 100%);
+  box-shadow: 0 16px 34px rgba(43, 24, 14, 0.32);
+}
+
+.btn-heirloom-gold {
+  background: linear-gradient(135deg, rgba(196, 146, 58, 0.96) 0%, rgba(164, 114, 34, 0.98) 100%);
+  color: #1f1108;
+  border: 1px solid rgba(241, 212, 139, 0.75);
+  box-shadow: 0 14px 32px rgba(10, 5, 2, 0.36);
+}
+.btn-heirloom-gold:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #f1d48b 0%, #c99438 100%);
+  box-shadow: 0 18px 38px rgba(10, 5, 2, 0.45);
+}
+
+/* =====================================================================
+   CREATOR CREDIT CHIP — "Made with love by @vizha_creations"
+   ===================================================================== */
+.creator-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(24, 13, 6, 0.78);
+  border: 1px solid rgba(241, 212, 139, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(8, 4, 1, 0.48);
+  color: #fff8ec;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk), box-shadow 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk);
+}
+
+.creator-chip:hover {
+  transform: translateY(-2px);
+  border-color: #f6dc97;
+  background: rgba(38, 21, 10, 0.9);
+  box-shadow: 0 16px 36px rgba(8, 4, 1, 0.6), 0 0 22px rgba(241, 212, 139, 0.24);
+}
+
+.creator-chip-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: rgba(255, 248, 236, 0.92);
+  letter-spacing: 0.02em;
+}
+
+/* Authentic Instagram handle styling (preserves exact lowercase @vizha_creations!) */
+.creator-chip-handle {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #f6dc97;
+}
+
+/* Floating Heirloom Music Toggle */
+.floating-music-btn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(29, 16, 9, 0.84);
+  border: 1px solid rgba(241, 212, 139, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(10, 5, 2, 0.42);
+  color: #f6dc97;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-silk), background-color 0.25s var(--ease-silk), border-color 0.25s var(--ease-silk);
+}
+
+.floating-music-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(43, 24, 14, 0.94);
+  border-color: #f6dc97;
+}
+
+/* Final Welcome Sanctuary Framing */
+.welcome-top-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #5b3a16 0%, #e6c373 50%, #5b3a16 100%);
+  z-index: 15;
+}
+
+.welcome-top-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 540px);
+  height: auto;
+  z-index: 14;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+
+.welcome-floor-line {
+  width: 100%;
+  max-width: 980px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent 0%, rgba(241, 212, 139, 0.42) 22%, rgba(241, 212, 139, 0.42) 78%, transparent 100%);
+}
+
+/* Subtle dark sanctuary center halo so kolam texture NEVER interferes behind text */
+.welcome-kolam-ambient {
+  opacity: 0.055;
+  filter: sepia(0.9) hue-rotate(-12deg) saturate(2) brightness(1.05);
+  -webkit-mask-image: radial-gradient(circle, transparent 26%, black 66%, transparent 94%);
+  mask-image: radial-gradient(circle, transparent 26%, black 66%, transparent 94%);
+}
+
+/* Reusable dark text shadow for effortless legibility over photos */
+.text-scrim-shadow {
+  text-shadow: 0 2px 14px rgba(14, 7, 2, 0.85), 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .door-garland,
+  .door-bell.left,
+  .door-bell.right,
+  .banana-sway-a,
+  .banana-sway-b,
+  .petal-node img,
+  .scroll-line::after,
+  .lamp-halo,
+  .lamp-flame-dot,
+  .house-window-glow,
+  .map-pin-pulse,
+  .map-pin-pulse-delay,
+  .map-pin-bob,
+  .tap-seal-ring {
+    animation: none !important;
+  }
+}
